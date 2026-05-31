@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+</head>
+<body>
+    <h1>Профиль</h1>
+    <div id="profile"></div>
+    <br>
+    <a href="/logout">Выйти</a>
+    
+    <script>
+        async function loadProfile() {
+            const res = await fetch('/profile');
+            const user = await res.json();
+
+            if(user.error) {
+                alert('Сначала авторизуйтесь');
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('profile').innerHTML = `
+                    <p>Логин:${user.login}</p>
+                    <p>ФИО:${user.fullname}</p>
+                    <p>Телефон:${user.phone}</p>
+                    <p>Email:${user.email}</p>
+                `
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

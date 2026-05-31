@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+</head>
+
+<body>
+    <h1>Регистрация</h1>
+    <form action="/register" method="POST" id="Reg-Form">
+        <div class="form-pole">
+            <label for="login">Логин:</label>
+            <input type="text" name="login" id="login" required>
+        </div>
+        <div class="form-pole">
+            <label for="password">Пароль:</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+        <div class="form-pole">
+            <label for="password-confirm">Подверждение пароля:</label>
+            <input type="password" id="password-confirm" required>
+        </div>
+        <div class="form-pole">
+            <label for="fullname">ФИО:</label>
+            <input type="text" name="fullname" id="fullname" required>
+        </div>
+        <div class="form-pole">
+            <label for="phone">Номер телефона:</label>
+            <input type="tel" name="phone" id="phone" required>
+        </div>
+        <div class="form-pole">
+            <label for="email">Электронная почта:</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <a href="login.html">У меня есть аккаунт - Войти</a>
+    <script>
+        const regForm = document.getElementById('Reg-Form');
+        const password = document.getElementById('password');
+        const passwordConfirm = document.getElementById('password-confirm');
+
+        regForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            if ( password.value !== passwordConfirm.value) {
+                alert('Пароли не совпадают')
+            }
+        } )
+    </script>
+</body>
+
+</html>
